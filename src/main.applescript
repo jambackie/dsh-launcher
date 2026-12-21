@@ -35,11 +35,11 @@ end splitWords
 
 on ensureDsh()
 	set parts to splitWords(do shell script helper & " check")
-	set kind to item 1 of parts
-	if kind is "offline" then
+	set checkState to item 1 of parts
+	if checkState is "offline" then
 		display alert "DSH не установлен" message "Нет связи с реестром npm — скачать DSH сейчас не получится. Проверь сеть и запусти приложение снова." as critical
 		return false
-	else if kind is "missing" then
+	else if checkState is "missing" then
 		set ver to item 2 of parts
 		try
 			display dialog "DSH ещё не установлен. Скачать версию " & ver & "?" & return & return & "Это займёт несколько минут." buttons {"Отмена", "Установить"} default button "Установить" cancel button "Отмена" with title "DSH" with icon note
@@ -47,7 +47,7 @@ on ensureDsh()
 			return false
 		end try
 		return runInstall(ver, false)
-	else if kind is "update" then
+	else if checkState is "update" then
 		set cur to item 2 of parts
 		set ver to item 3 of parts
 		set answer to display dialog "Вышла новая версия DSH: " & ver & return & "Сейчас установлена: " & cur & return & return & "Обновление займёт несколько минут." buttons {"Позже", "Обновить"} default button "Обновить" with title "DSH" with icon note

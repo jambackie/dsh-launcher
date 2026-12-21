@@ -22,6 +22,8 @@ mkdir -p "$BUILD" "$DIST"
 
 osacompile -s -o "$APP" "$SRC/main.applescript"
 cp "$SRC/applet.icns" "$RES/applet.icns"
+rm -f "$RES/Assets.car"
+$PB -c "Delete :CFBundleIconName" "$APP/Contents/Info.plist" 2>/dev/null || true
 install -m 755 "$SRC/dsh-launcher.sh" "$RES/dsh-launcher.sh"
 
 mkdir -p "$RES/node/bin" "$RES/node/lib/node_modules"
